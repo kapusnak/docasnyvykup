@@ -78,15 +78,16 @@ function escapeHtml(value: string): string {
     .replace(/"/g, "&quot;")
 }
 
-/** Same color as the mail body. Must not look like a link. */
-const PLAIN_CONTACT_STYLE = "color: #333333; text-decoration: none;"
+/** Body color, not a link. No href: Gmail will not autolink text already inside an anchor. */
+const PLAIN_CONTACT_STYLE =
+  "color: #333333; text-decoration: none; cursor: text; pointer-events: none;"
 
 /**
- * Phone or e-mail as selectable plain text.
- * The span adds no characters, so a copy is exactly the visible value.
+ * Phone or e-mail as one anchor without `href`.
+ * The tag adds no characters, so a copy is exactly the visible value.
  */
 function plainContactHtml(value: string): string {
-  return `<span style="${PLAIN_CONTACT_STYLE}">${escapeHtml(value)}</span>`
+  return `<a style="${PLAIN_CONTACT_STYLE}">${escapeHtml(value)}</a>`
 }
 
 /**
